@@ -96,6 +96,42 @@ $(document).ready(function () {
 	}
 
 
+	/* ---------- Recent, on the landing page ---------- */
+
+	// Lists the newest papers and courses marked with data-recent="YYYY-MM" in index.html.
+	// With nothing recent to show, the landing page simply has no Recent column.
+	function showRecent() {
+		var MAX = 3;      // how many items to show at most
+		var MONTHS = 12;  // how long an item stays, counted from its date
+
+		var now = new Date();
+		var items = [];
+		$('#research li[data-recent], #teaching li[data-recent]').each(function () {
+			var date = $(this).attr('data-recent').split('-');
+			var age = (now.getFullYear() - date[0]) * 12 + (now.getMonth() + 1 - date[1]);
+			if (age <= MONTHS) { items.push({ entry: $(this), age: age, place: items.length }); }
+		});
+
+		// Keep the newest ones, then show them in the same order as on the page
+		items.sort(function (a, b) { return a.age - b.age || a.place - b.place; });
+		items = items.slice(0, MAX);
+		items.sort(function (a, b) { return a.place - b.place; });
+		if (!items.length) { return; }
+
+		var box = $('<div class="recent"><h2>Recent</h2></div>');
+		$.each(items, function (i, item) {
+			var title = item.entry.children('a.show-content').clone().children('.open').remove().end().text();
+			var link = item.entry.find('a.download').first().attr('href');
+			$('<p></p>')
+				.append($('<a class="new-tab"></a>').attr('href', link).text($.trim(title)))
+				.append($('<span class="note"></span>').text(item.entry.attr('data-note') || ''))
+				.appendTo(box);
+		});
+		$('#landing').addClass('with-recent').find('.intro').append(box);
+	}
+	showRecent();
+
+
 	/* ---------- Top menu: stands out once the page is scrolled ---------- */
 
 	function markScrolled() {
@@ -107,7 +143,7 @@ $(document).ready(function () {
 
 	/* ---------- PDFs, the CV and other websites open in a new tab ---------- */
 
-	$('a.download, a.cv').attr({ target: '_blank', rel: 'noopener', title: 'Opens in a new tab' });
+	$('a.download, a.cv, a.new-tab').attr({ target: '_blank', rel: 'noopener', title: 'Opens in a new tab' });
 
 
 	/* ---------- Descriptions of papers and courses ---------- */
