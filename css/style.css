@@ -1,7 +1,7 @@
 /*/// Colors ///*/
 
 /* To switch the whole site between white and blue, change one word at the top
-   of index-new.html (index.html) and 404.html:
+   of index.html and 404.html:
        <html lang="en" data-colors="white">
        <html lang="en" data-colors="blue">    */
 
@@ -281,6 +281,259 @@ span.cv-icon:after {
     content: "\f016";
     font-size: 18px;
     left: 0;    
+}
+
+/* Keeps "Di Bello" together when the name takes two lines */
+.surname {
+	white-space: nowrap;
+}
+
+/*/// Recent, on the landing page ///*/
+
+.recent {
+	max-width: 420px;
+	margin: 45px auto 0;
+	padding-top: 25px;
+	border-top: 1px solid var(--line);
+}
+
+.intro .recent h2 {
+	margin: 0 0 14px;
+	font-size: 18px;
+	font-weight: 400;
+}
+
+.recent p {
+	margin: 0 0 16px;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+.recent .note {
+	display: block;
+	font-size: 14px;
+	opacity: 0.8;
+}
+
+.recent a {
+	display: inline;
+	font-size: 16px;
+}
+
+.no-touch .recent a:hover {
+	background: none;
+	color: var(--link);
+	text-decoration: underline;
+	-webkit-box-shadow: none;
+	   -moz-box-shadow: none;
+	        box-shadow: none;
+}
+
+/* Two layouts for laptops and larger screens. To switch, change one word at the
+   top of index.html:
+       data-layout="columns"   name | Research and Teaching | Recent
+       data-layout="margin"    everything centered, Recent as a note in the right margin
+   Phones: two levels in "columns", everything centered in "margin". */
+
+/* Layout "columns" */
+@media only screen and (min-width: 1040px) {
+	[data-layout="columns"] #landing.with-recent {
+		max-width: 1210px;
+		margin-top: 60px;
+		margin-top: max(20px, calc(50vh - 290px)); /* a little above the middle of the window */
+	}
+
+	[data-layout="columns"] .with-recent .intro {
+		display: grid;
+		grid-template-columns: auto minmax(250px, 1fr) 310px;
+		text-align: left;
+	}
+
+	[data-layout="columns"] .with-recent .who {
+		grid-column: 1;
+		grid-row: 1;
+		align-self: end;
+	}
+
+	[data-layout="columns"] .with-recent h1 {
+		font-size: 46px;
+	}
+
+	[data-layout="columns"] .with-recent .who h2 {
+		margin: 0;
+	}
+
+	[data-layout="columns"] .with-recent .contact {
+		grid-column: 1;
+		grid-row: 2;
+		align-self: start;
+		margin-top: 30px;
+	}
+
+	[data-layout="columns"] .with-recent .contact a {
+		padding-left: 0;
+	}
+
+	[data-layout="columns"] .with-recent .nav-intro {
+		grid-column: 2;
+		grid-row: 1 / 3;
+		align-self: center;
+		margin: 0;
+	}
+
+	[data-layout="columns"] .with-recent .nav-intro a {
+		display: block;
+		width: 170px;
+		margin: 0 auto 22px;
+		text-align: center;
+	}
+
+	[data-layout="columns"] .with-recent .nav-intro a:last-child {
+		margin-bottom: 0;
+	}
+
+	[data-layout="columns"] .with-recent .recent {
+		grid-column: 3;
+		grid-row: 1 / 3;
+		align-self: center;
+		margin: 0;
+		padding: 0;
+		border: none;
+	}
+
+	[data-layout="columns"] .recent p:last-child {
+		margin-bottom: 0;
+	}
+}
+
+/* The same on phones and narrow windows, in two levels:
+   name and contact | Research and Teaching
+   Recent */
+@media only screen and (max-width: 1039px) {
+	[data-layout="columns"] .with-recent .intro {
+		display: grid;
+		grid-template-columns: 1fr 170px;
+		grid-column-gap: 40px;
+		max-width: 660px;
+		margin: 0 auto;
+		text-align: left;
+	}
+
+	[data-layout="columns"] .with-recent .who h2 {
+		margin: 0;
+	}
+
+	[data-layout="columns"] .with-recent .contact {
+		grid-column: 1;
+		grid-row: 2;
+		margin-top: 24px;
+	}
+
+	[data-layout="columns"] .with-recent .contact a {
+		margin: 0 24px 8px 0;
+		padding-left: 0;
+	}
+
+	[data-layout="columns"] .with-recent .nav-intro {
+		grid-column: 2;
+		grid-row: 1 / 3;
+		align-self: center;
+		margin: 0;
+	}
+
+	[data-layout="columns"] .with-recent .nav-intro a {
+		display: block;
+		margin: 0 0 18px;
+		text-align: center;
+	}
+
+	[data-layout="columns"] .with-recent .nav-intro a:last-child {
+		margin-bottom: 0;
+	}
+
+	[data-layout="columns"] .with-recent .recent {
+		grid-column: 1 / 3;
+		grid-row: 3;
+		width: 100%;
+		max-width: none;
+		margin: 40px 0 0;
+	}
+}
+
+@media only screen and (max-width: 640px) {
+	[data-layout="columns"] .with-recent .intro {
+		grid-template-columns: 1fr 116px;
+		grid-column-gap: 16px;
+	}
+
+	[data-layout="columns"] .with-recent h1 {
+		font-size: 38px;
+		line-height: 1.1;
+	}
+
+	[data-layout="columns"] .with-recent .who h2 {
+		font-size: 17px;
+	}
+
+	[data-layout="columns"] .with-recent .contact a {
+		margin-right: 14px;
+	}
+
+	[data-layout="columns"] .with-recent .nav-intro a {
+		padding-left: 0;
+		padding-right: 0;
+	}
+}
+
+@media only screen and (max-width: 420px) {
+	[data-layout="columns"] .with-recent .intro {
+		grid-template-columns: 1fr 106px;
+		grid-column-gap: 12px;
+	}
+
+	[data-layout="columns"] .with-recent .who h2 {
+		font-size: 16px; /* keeps the title on two lines */
+	}
+}
+
+@media only screen and (max-width: 360px) {
+	[data-layout="columns"] .with-recent .intro {
+		grid-template-columns: 1fr 100px;
+	}
+
+	[data-layout="columns"] .with-recent h1 {
+		font-size: 33px;
+	}
+}
+
+/* Layout "margin" */
+@media only screen and (min-width: 1250px) {
+	[data-layout="margin"] .recent {
+		position: absolute;
+		top: 186px;
+		right: 48px;
+		right: max(48px, calc(50vw - 640px)); /* not too far away on very wide screens */
+		width: 236px;
+		margin: 0;
+		padding: 0;
+		border: none;
+		text-align: left;
+	}
+
+	[data-layout="margin"] .intro .recent h2 {
+		margin-bottom: 12px;
+		font-size: 16px;
+	}
+
+	[data-layout="margin"] .recent p {
+		margin-bottom: 14px;
+		font-size: 15px;
+	}
+
+	[data-layout="margin"] .recent a {
+		font-size: 15px;
+	}
 }
 
 /*/// Content Styling ///*/
